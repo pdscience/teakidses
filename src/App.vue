@@ -4,10 +4,12 @@ import { useAppStore } from './stores/app';
 import { useRouter, useRoute } from 'vue-router';
 import { computed } from 'vue';
 import { initDatabase } from './services/database';
+import { usePwaInstall } from './composables/usePwaInstall';
 
 const store = useAppStore();
 const router = useRouter();
 const route = useRoute();
+const { canInstall, install } = usePwaInstall();
 
 onMounted(async () => {
   await initDatabase();
@@ -44,6 +46,14 @@ const navigateTo = (path: string) => {
 
     <template v-else>
       <div class="main-content">
+        <div v-if="canInstall" class="install-banner">
+          <div class="install-text">
+            <span class="install-icon">📲</span>
+            <span>Instala TEA Kids en tu dispositivo</span>
+          </div>
+          <button class="install-btn" @click="install">Instalar</button>
+        </div>
+
         <router-view v-slot="{ Component }">
           <transition name="slide-up" mode="out-in">
             <component :is="Component" />
@@ -131,6 +141,51 @@ const navigateTo = (path: string) => {
 .main-content {
   min-height: calc(100vh - 70px);
   padding-bottom: 70px;
+}
+
+.install-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #1E2235;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.install-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #E6F2FF;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.install-icon {
+  font-size: 22px;
+}
+
+.install-btn {
+  flex-shrink: 0;
+  background: #4D94FF;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.install-btn:hover {
+  background: #3a7fe0;
 }
 
 .bottom-nav {
