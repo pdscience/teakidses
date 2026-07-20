@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TEA Kids Español</string>
+    <string name="title_activity_main">TEA Kids Español</string>
+    <string name="package_name">com.teakids.espanol</string>
+    <string name="custom_url_scheme">com.teakids.espanol</string>
+</resources>
